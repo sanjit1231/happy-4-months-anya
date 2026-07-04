@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjit & Anya, Four Months</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine: #2b0e16;
+    --wine-deep: #1c080e;
+    --wine-card: #3d1620;
+    --blush: #f3e0da;
+    --ivory: #faf3ee;
+    --rose: #c98a8f;
+    --gold: #cda45e;
+    --gold-soft: #e4c98f;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--wine);
+    color: var(--blush);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+
+  ::selection{ background:var(--rose); color:var(--wine-deep); }
+
+  /* ---------- ambient light ---------- */
+  .glow{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+  .glow-1{ width:500px; height:500px; background:var(--rose); top:-150px; left:-120px; }
+  .glow-2{ width:420px; height:420px; background:var(--gold); bottom:5%; right:-150px; opacity:0.18; }
+
+  .spark{
+    position:fixed;
+    width:3px; height:3px;
+    background:var(--gold-soft);
+    border-radius:50%;
+    opacity:0;
+    animation:twinkle 6s infinite ease-in-out;
+    pointer-events:none;
+    z-index:1;
+  }
+  @keyframes twinkle{
+    0%, 100%{ opacity:0; transform:scale(0.6); }
+    50%{ opacity:0.9; transform:scale(1.4); }
+  }
+
+  section{
+    position:relative;
+    z-index:2;
+    padding:140px 8vw;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 1s ease, transform 1s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 6vw;
+    position:relative;
+  }
+
+  .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-bottom:28px;
+    opacity:0.9;
+  }
+
+  .names{
+    font-size:clamp(1.3rem, 2.6vw, 2rem);
+    color:var(--rose);
+    font-style:italic;
+    font-weight:400;
+    margin-bottom:8px;
+    letter-spacing:0.02em;
+  }
+
+  .hero h1{
+    font-size:clamp(3.4rem, 11vw, 8.5rem);
+    line-height:0.95;
+    background:linear-gradient(180deg, var(--ivory) 0%, var(--rose) 120%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:20px;
+  }
+
+  .hero .sub{
+    font-size:1.05rem;
+    font-weight:300;
+    color:var(--blush);
+    opacity:0.75;
+    max-width:420px;
+    margin-bottom:60px;
+    letter-spacing:0.02em;
+  }
+
+  .divider{
+    width:1px;
+    height:60px;
+    background:linear-gradient(var(--gold), transparent);
+    margin:0 auto;
+    animation:stretch 2.4s ease-in-out infinite;
+  }
+  @keyframes stretch{
+    0%, 100%{ height:40px; opacity:0.4; }
+    50%{ height:70px; opacity:1; }
+  }
+
+  /* ---------- STORY ---------- */
+  .story{
+    max-width:720px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .story .kicker{
+    font-size:0.72rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:34px;
+  }
+
+  .story p{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.5rem, 3vw, 2.15rem);
+    font-weight:400;
+    line-height:1.5;
+    color:var(--ivory);
+  }
+
+  .story p + p{ margin-top:28px; }
+
+  .story em{
+    color:var(--rose);
+    font-style:italic;
+  }
+
+  .story .signoff{
+    margin-top:50px;
+    font-family:'Jost', sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    opacity:0.85;
+  }
+
+  /* ---------- COUNTER ---------- */
+  .counter-wrap{
+    max-width:900px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .counter-wrap .kicker{
+    font-size:0.72rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:44px;
+  }
+
+  .big-count{
+    font-size:clamp(4.5rem, 16vw, 11rem);
+    line-height:0.9;
+    color:var(--ivory);
+    text-shadow:0 0 60px rgba(201,138,143,0.35);
+  }
+
+  .big-count-label{
+    font-family:'Jost', sans-serif;
+    font-size:0.95rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--rose);
+    margin-top:8px;
+    margin-bottom:56px;
+  }
+
+  .subcounters{
+    display:flex;
+    justify-content:center;
+    gap:clamp(20px, 5vw, 70px);
+    flex-wrap:wrap;
+  }
+
+  .subcounters .item{
+    min-width:90px;
+  }
+
+  .subcounters .num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:2.4rem;
+    color:var(--gold-soft);
+  }
+
+  .subcounters .lab{
+    font-size:0.68rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--blush);
+    opacity:0.6;
+    margin-top:6px;
+  }
+
+  .since{
+    margin-top:56px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--blush);
+    opacity:0.7;
+  }
+
+  /* ---------- REEL ---------- */
+  .reel-section{
+    padding-left:0;
+    padding-right:0;
+    text-align:center;
+  }
+
+  .reel-section .kicker{
+    font-size:0.72rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:10px;
+  }
+
+  .reel-section h2{
+    font-size:clamp(2.2rem, 5vw, 3.4rem);
+    color:var(--ivory);
+    margin-bottom:60px;
+  }
+
+  .filmstrip-outer{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    padding:26px 0;
+    background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.35));
+    border-top:1px solid rgba(205,164,94,0.25);
+    border-bottom:1px solid rgba(205,164,94,0.25);
+  }
+
+  .filmstrip-outer::before,
+  .filmstrip-outer::after{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:120px;
+    z-index:3;
+    pointer-events:none;
+  }
+  .filmstrip-outer::before{
+    left:0;
+    background:linear-gradient(90deg, var(--wine) 10%, transparent);
+  }
+  .filmstrip-outer::after{
+    right:0;
+    background:linear-gradient(270deg, var(--wine) 10%, transparent);
+  }
+
+  .sprockets{
+    position:absolute;
+    left:0; right:0;
+    height:14px;
+    display:flex;
+    z-index:2;
+  }
+  .sprockets.top{ top:0; }
+  .sprockets.bottom{ bottom:0; }
+
+  .sprockets span{
+    flex:0 0 auto;
+    width:9px; height:9px;
+    margin:2.5px 14px;
+    background:var(--wine-deep);
+    border:1px solid rgba(205,164,94,0.4);
+    border-radius:2px;
+  }
+
+  .reel-track{
+    display:flex;
+    width:max-content;
+    animation:scrollReel 32s linear infinite;
+  }
+
+  .filmstrip-outer:hover .reel-track{
+    animation-play-state:paused;
+  }
+
+  @keyframes scrollReel{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  .frame{
+    flex:0 0 auto;
+    width:260px;
+    height:320px;
+    margin:0 14px;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 18px 40px rgba(0,0,0,0.45);
+    border:6px solid var(--ivory);
+    background:var(--wine-card);
+  }
+
+  .frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    filter:sepia(0.18) saturate(1.15) contrast(1.06) brightness(1.08);
+  }
+
+  .frame::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    box-shadow:inset 0 0 40px rgba(0,0,0,0.4);
+    pointer-events:none;
+  }
+
+  /* placeholder look, remove once real photos are added */
+  .frame.placeholder{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      linear-gradient(135deg, rgba(201,138,143,0.35), rgba(205,164,94,0.25)),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 10px);
+  }
+
+  .frame.placeholder .ph-label{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--ivory);
+    opacity:0.65;
+    text-align:center;
+    padding:0 20px;
+  }
+
+  .frame .cap{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    padding:10px 12px 8px;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ivory);
+    background:linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+  }
+
+  .reel-note{
+    margin-top:34px;
+    font-size:0.8rem;
+    color:var(--blush);
+    opacity:0.45;
+    letter-spacing:0.03em;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    padding-bottom:180px;
+  }
+
+  .closing .mark{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    color:var(--ivory);
+    max-width:760px;
+    margin:0 auto 30px;
+    line-height:1.3;
+  }
+
+  .closing .mark span{
+    color:var(--rose);
+  }
+
+  .heart{
+    width:22px;
+    height:22px;
+    margin:0 auto;
+    position:relative;
+    transform:rotate(45deg);
+    background:var(--rose);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .heart::before, .heart::after{
+    content:"";
+    position:absolute;
+    width:22px; height:22px;
+    background:var(--rose);
+    border-radius:50%;
+  }
+  .heart::before{ top:-11px; left:0; }
+  .heart::after{ top:0; left:-11px; }
+  @keyframes pulse{
+    0%,100%{ transform:rotate(45deg) scale(1); }
+    50%{ transform:rotate(45deg) scale(1.15); }
+  }
+
+  .closing .date{
+    margin-top:38px;
+    font-size:0.75rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    opacity:0.8;
+  }
+
+  @media (max-width:640px){
+    section{ padding:100px 6vw; }
+    .frame{ width:200px; height:250px; }
+    .subcounters{ gap:24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">est. March 3, 2026</div>
+  <div class="names">Sanjit &amp; Anya</div>
+  <h1 class="display">Four Months</h1>
+  <p class="sub">and loving you more with every one of them.</p>
+  <div class="divider"></div>
+</section>
+
+<!-- STORY -->
+<section class="story reveal">
+  <span class="kicker">just us</span>
+  <p>Four months ago we were basically <em>strangers</em>. We hadn't even met yet.</p>
+  <p>And somehow, without either of us really noticing the exact moment it happened, you turned into <em>one of the most important people in my life</em>.</p>
+  <p>I love you so much, and I have no idea how, but I just keep loving you more as the days go by.</p>
+  <div class="signoff">every day, a little more</div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-wrap reveal">
+  <span class="kicker">Four Months, Counted Properly</span>
+  <div class="big-count" id="dayCount">0</div>
+  <div class="big-count-label">days together</div>
+
+  <div class="subcounters">
+    <div class="item">
+      <div class="num" id="weekCount">0</div>
+      <div class="lab">Weeks</div>
+    </div>
+    <div class="item">
+      <div class="num" id="hourCount">0</div>
+      <div class="lab">Hours</div>
+    </div>
+    <div class="item">
+      <div class="num" id="minCount">0</div>
+      <div class="lab">Minutes</div>
+    </div>
+    <div class="item">
+      <div class="num" id="secCount">0</div>
+      <div class="lab">Seconds</div>
+    </div>
+  </div>
+
+  <div class="since">since 12:00am, March 3rd, 2026, and still counting.</div>
+</section>
+
+<!-- REEL -->
+<section class="reel-section reveal">
+  <span class="kicker">Our Reel</span>
+  <h2 class="display">Four Months in Frames</h2>
+
+  <div class="filmstrip-outer">
+    <div class="sprockets top" id="sprocketsTop"></div>
+    <div class="sprockets bottom" id="sprocketsBottom"></div>
+
+    <!--
+      ============================================================
+      HOW TO ADD YOUR PHOTOS
+      Replace each <div class="frame placeholder">...</div> below with:
+
+        <div class="frame">
+          <img src="photo1.jpg" alt="Caption for this photo">
+          <div class="cap">Caption for this photo</div>
+        </div>
+
+      Keep photo files in the same folder as this HTML file
+      (or use a full image URL). There are 8 frames below, duplicated
+      once automatically by JS to loop seamlessly, so you only need to
+      edit the FIRST 8 frames inside #reelTrack; leave the duplicate
+      block alone, it's generated for you.
+      ============================================================
+    -->
+    <div class="reel-track" id="reelTrack">
+      <div class="frame">
+        <img src="photos/photo3.png" alt="Prom night">
+        <div class="cap">prom night</div>
+      </div>
+      <div class="frame">
+        <img src="photos/photo7.png" alt="Prom night, carried away">
+        <div class="cap">carry me home</div>
+      </div>
+      <div class="frame">
+        <img src="photos/photo5.png" alt="Coffee date selfie">
+        <div class="cap">coffee dates</div>
+      </div>
+      <div class="frame">
+        <img src="photos/photo1.png" alt="Silly car selfie">
+        <div class="cap">being ridiculous</div>
+      </div>
+      <div class="frame">
+        <img src="photos/photo2.png" alt="Car selfie">
+        <div class="cap">just us, driving nowhere</div>
+      </div>
+      <div class="frame">
+        <img src="photos/photo4.png" alt="Laughing at night">
+        <div class="cap">late night laughs</div>
+      </div>
+      <div class="frame">
+        <img src="photos/photo6.png" alt="Close and cozy at night">
+        <div class="cap">close like this</div>
+      </div>
+      <div class="frame">
+        <img src="photos/photo8.png" alt="Close up selfie">
+        <div class="cap">this smile</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reel-note">hover to pause the reel, swap in your own photos whenever you're ready</div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing reveal">
+  <div class="heart"></div>
+  <p class="mark" style="margin-top:60px;">Anya, here's to month five, and every single one after that.</p>
+  <div class="date">Four Months &nbsp;·&nbsp; March 3, 2026</div>
+</section>
+
+<script>
+  // ---- duplicate reel frames for seamless infinite scroll ----
+  const track = document.getElementById('reelTrack');
+  track.innerHTML += track.innerHTML;
+
+  // ---- sprocket holes ----
+  function buildSprockets(id){
+    const el = document.getElementById(id);
+    const count = Math.ceil(window.innerWidth / 34) + 4;
+    el.innerHTML = '<span></span>'.repeat(count);
+  }
+  buildSprockets('sprocketsTop');
+  buildSprockets('sprocketsBottom');
+  window.addEventListener('resize', () => {
+    buildSprockets('sprocketsTop');
+    buildSprockets('sprocketsBottom');
+  });
+
+  // ---- ambient sparks ----
+  for(let i=0;i<18;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.animationDelay = (Math.random()*6) + 's';
+    document.body.appendChild(s);
+  }
+
+  // ---- scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---- live counter since March 3, 2026 00:00 local time ----
+  const start = new Date(2026, 2, 3, 0, 0, 0); // month is 0-indexed: 2 = March
+
+  function updateCounter(){
+    const now = new Date();
+    let diff = now - start;
+    if(diff < 0) diff = 0;
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const weeks = Math.floor(days / 7);
+    const hours = Math.floor(totalSeconds / 3600) % 24 + (days*24 - Math.floor(totalSeconds/3600))*0; // hours today
+    const hoursTotalRemainder = Math.floor(totalSeconds / 3600) % 24;
+    const minutes = Math.floor(totalSeconds / 60) % 60;
+    const seconds = totalSeconds % 60;
+
+    document.getElementById('dayCount').textContent = days;
+    document.getElementById('weekCount').textContent = weeks;
+    document.getElementById('hourCount').textContent = hoursTotalRemainder;
+    document.getElementById('minCount').textContent = minutes;
+    document.getElementById('secCount').textContent = seconds;
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+</script>
+
+</body>
+</html>
