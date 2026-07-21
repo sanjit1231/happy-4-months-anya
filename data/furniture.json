@@ -1,0 +1,311 @@
+{
+  "_meta": {
+    "note": "Seed data for Loveseat MVP. Two item shapes: national (isLocal:false, has retailer + affiliateUrl) and local (isLocal:true, has sellerName + contactUrl + lat/lng). Local items are clustered around Austin, TX (~30.27, -97.74) so the distance filter has something to filter. Replace affiliateUrl values with real affiliate-tagged links and the local items with real seller submissions when wiring a backend. See README TODOs.",
+    "sampleCity": "Austin, TX",
+    "sampleCenter": { "lat": 30.2711, "lng": -97.7437 }
+  },
+  "items": [
+    {
+      "id": "nat-001",
+      "name": "Söderhamn 3-Seat Sofa",
+      "price": 899,
+      "imageUrl": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+      "retailer": "IKEA",
+      "affiliateUrl": "https://www.ikea.com/us/en/p/soderhamn-sofa/?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-002",
+      "name": "Sven Velvet Loveseat",
+      "price": 1099,
+      "imageUrl": "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Article",
+      "affiliateUrl": "https://www.article.com/product/sven?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-003",
+      "name": "Nelson Platform Bed Frame",
+      "price": 649,
+      "imageUrl": "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Wayfair",
+      "affiliateUrl": "https://www.wayfair.com/furniture/nelson-bed?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-004",
+      "name": "Eames-Style Lounge Chair",
+      "price": 459,
+      "imageUrl": "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Wayfair",
+      "affiliateUrl": "https://www.wayfair.com/furniture/lounge-chair?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-005",
+      "name": "Hemnes 8-Drawer Dresser",
+      "price": 399,
+      "imageUrl": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80",
+      "retailer": "IKEA",
+      "affiliateUrl": "https://www.ikea.com/us/en/p/hemnes-dresser/?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-006",
+      "name": "Round Marble Dining Table",
+      "price": 1249,
+      "imageUrl": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80",
+      "retailer": "CB2",
+      "affiliateUrl": "https://www.cb2.com/marble-dining-table?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-007",
+      "name": "Boucle Accent Armchair",
+      "price": 529,
+      "imageUrl": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80",
+      "retailer": "West Elm",
+      "affiliateUrl": "https://www.westelm.com/products/boucle-chair?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-008",
+      "name": "Industrial Bookshelf",
+      "price": 279,
+      "imageUrl": "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Target",
+      "affiliateUrl": "https://www.target.com/p/industrial-bookshelf?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-009",
+      "name": "Tufted Storage Ottoman",
+      "price": 189,
+      "imageUrl": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Wayfair",
+      "affiliateUrl": "https://www.wayfair.com/furniture/storage-ottoman?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-010",
+      "name": "Walnut Mid-Century Desk",
+      "price": 599,
+      "imageUrl": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Article",
+      "affiliateUrl": "https://www.article.com/product/walnut-desk?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-011",
+      "name": "Rattan Papasan Chair",
+      "price": 229,
+      "imageUrl": "https://images.unsplash.com/photo-1616627561950-9f746e330187?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Pier 1",
+      "affiliateUrl": "https://www.pier1.com/papasan-chair?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-012",
+      "name": "Glass Nesting Coffee Tables",
+      "price": 349,
+      "imageUrl": "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=800&q=80",
+      "retailer": "CB2",
+      "affiliateUrl": "https://www.cb2.com/nesting-tables?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-013",
+      "name": "Linen Upholstered Headboard",
+      "price": 319,
+      "imageUrl": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+      "retailer": "West Elm",
+      "affiliateUrl": "https://www.westelm.com/products/linen-headboard?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "nat-014",
+      "name": "Modular Sectional Sofa",
+      "price": 1899,
+      "imageUrl": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80",
+      "retailer": "Burrow",
+      "affiliateUrl": "https://www.burrow.com/sectional?aff=loveseat_TODO",
+      "isLocal": false
+    },
+    {
+      "id": "loc-001",
+      "name": "Reclaimed Oak Coffee Table",
+      "price": 320,
+      "imageUrl": "https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "East Side Woodworks",
+      "contactUrl": "mailto:hello@eastsidewood.example?subject=Reclaimed%20Oak%20Coffee%20Table",
+      "isLocal": true,
+      "lat": 30.2624,
+      "lng": -97.7143
+    },
+    {
+      "id": "loc-002",
+      "name": "Hand-Woven Rope Lounge Chair",
+      "price": 275,
+      "imageUrl": "https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Congress Ave Makers",
+      "contactUrl": "mailto:shop@congressmakers.example?subject=Rope%20Lounge%20Chair",
+      "isLocal": true,
+      "lat": 30.2426,
+      "lng": -97.7688
+    },
+    {
+      "id": "loc-003",
+      "name": "Live-Edge Walnut Bench",
+      "price": 410,
+      "imageUrl": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Hyde Park Timber Co.",
+      "contactUrl": "mailto:orders@hydeparktimber.example?subject=Live-Edge%20Bench",
+      "isLocal": true,
+      "lat": 30.3062,
+      "lng": -97.7222
+    },
+    {
+      "id": "loc-004",
+      "name": "Powder-Coated Steel Bar Stool (set of 2)",
+      "price": 240,
+      "imageUrl": "https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Tarrytown Metal Studio",
+      "contactUrl": "tel:+15125550142",
+      "isLocal": true,
+      "lat": 30.2915,
+      "lng": -97.7684
+    },
+    {
+      "id": "loc-005",
+      "name": "Ceramic Tile Side Table",
+      "price": 185,
+      "imageUrl": "https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "South Congress Ceramics",
+      "contactUrl": "mailto:hi@soco-ceramics.example?subject=Tile%20Side%20Table",
+      "isLocal": true,
+      "lat": 30.2401,
+      "lng": -97.7510
+    },
+    {
+      "id": "loc-006",
+      "name": "Vintage Restored Rocking Chair",
+      "price": 160,
+      "imageUrl": "https://images.unsplash.com/photo-1506898667547-42e22a46e125?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Clarksville Restorations",
+      "contactUrl": "mailto:restore@clarksville.example?subject=Rocking%20Chair",
+      "isLocal": true,
+      "lat": 30.2762,
+      "lng": -97.7601
+    },
+    {
+      "id": "loc-007",
+      "name": "Macramé Hanging Shelf",
+      "price": 95,
+      "imageUrl": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Mueller Fiber Arts",
+      "contactUrl": "mailto:knots@muellerfiber.example?subject=Macrame%20Shelf",
+      "isLocal": true,
+      "lat": 30.2985,
+      "lng": -97.7050
+    },
+    {
+      "id": "loc-008",
+      "name": "Concrete Planter Stool",
+      "price": 130,
+      "imageUrl": "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Zilker Cast Goods",
+      "contactUrl": "mailto:cast@zilkergoods.example?subject=Concrete%20Stool",
+      "isLocal": true,
+      "lat": 30.2669,
+      "lng": -97.7729
+    },
+    {
+      "id": "loc-009",
+      "name": "Solid Maple Nightstand",
+      "price": 210,
+      "imageUrl": "https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "North Loop Fine Furniture",
+      "contactUrl": "mailto:build@northloopfine.example?subject=Maple%20Nightstand",
+      "isLocal": true,
+      "lat": 30.3202,
+      "lng": -97.7250
+    },
+    {
+      "id": "loc-010",
+      "name": "Upcycled Denim Floor Cushion",
+      "price": 78,
+      "imageUrl": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e6?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "East Austin Upholstery",
+      "contactUrl": "tel:+15125550188",
+      "isLocal": true,
+      "lat": 30.2681,
+      "lng": -97.7089
+    },
+    {
+      "id": "loc-011",
+      "name": "Wrought Iron Plant Console",
+      "price": 265,
+      "imageUrl": "https://images.unsplash.com/photo-1616464916356-3a777b0d4394?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Pflugerville Forge",
+      "contactUrl": "mailto:forge@pflugervilleforge.example?subject=Plant%20Console",
+      "isLocal": true,
+      "lat": 30.4438,
+      "lng": -97.6011
+    },
+    {
+      "id": "loc-012",
+      "name": "Handmade Cedar Porch Swing",
+      "price": 340,
+      "imageUrl": "https://images.unsplash.com/photo-1416339442236-8ceb164046f8?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Round Rock Cedar Works",
+      "contactUrl": "mailto:swings@rrcedar.example?subject=Cedar%20Porch%20Swing",
+      "isLocal": true,
+      "lat": 30.5083,
+      "lng": -97.6789
+    },
+    {
+      "id": "loc-013",
+      "name": "Terrazzo-Top Plant Stand",
+      "price": 120,
+      "imageUrl": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "The Domain Design Lab",
+      "contactUrl": "mailto:studio@domaindesignlab.example?subject=Terrazzo%20Plant%20Stand",
+      "isLocal": true,
+      "lat": 30.3902,
+      "lng": -97.7099
+    },
+    {
+      "id": "loc-014",
+      "name": "Reupholstered Mid-Century Armchair",
+      "price": 390,
+      "imageUrl": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "South Lamar Reworks",
+      "contactUrl": "mailto:hello@southlamarreworks.example?subject=MCM%20Armchair",
+      "isLocal": true,
+      "lat": 30.2500,
+      "lng": -97.7830
+    },
+    {
+      "id": "loc-015",
+      "name": "Barn-Wood Bookcase",
+      "price": 295,
+      "imageUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Del Valle Salvage",
+      "contactUrl": "mailto:wood@delvallesalvage.example?subject=Barn-Wood%20Bookcase",
+      "isLocal": true,
+      "lat": 30.1841,
+      "lng": -97.6250
+    },
+    {
+      "id": "loc-016",
+      "name": "Hand-Turned Wooden Bowl Table Lamp",
+      "price": 145,
+      "imageUrl": "https://images.unsplash.com/photo-1543198126-a4d5d6d0a4b0?auto=format&fit=crop&w=800&q=80",
+      "sellerName": "Georgetown Lathe & Light",
+      "contactUrl": "mailto:light@gtownlathe.example?subject=Turned%20Lamp",
+      "isLocal": true,
+      "lat": 30.6333,
+      "lng": -97.6770
+    }
+  ]
+}
